@@ -16,9 +16,6 @@ của từng dự án.
 
 ## Thêm repository vào Soar
 
-Repository GitHub hiện là private. Các lệnh dưới đây chỉ dùng được sau khi
-repository được chuyển sang public.
-
 ```sh
 BASE="https://github.com/towjacix/soar-personal/releases/latest/download"
 soar repo add soar-personal \
