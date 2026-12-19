@@ -12,6 +12,7 @@ của từng dự án.
 | `dbx` | DBX |
 | `linguagacha_v0` | LinguaGacha |
 | `nuvio-linux-0.1.27-alpha` | Nuvio Desktop |
+| `ytm-rs` | YouTube Music |
 | `zalo` | Zalo for Linux, bản ZaDark |
 
 ## Thêm repository vào Soar

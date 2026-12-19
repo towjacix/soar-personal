@@ -1,0 +1,14 @@
+version = "0.4.2"
+date    = "2026-12-10T22:10:30Z"
+
+[url]
+x86_64-linux = "https://github.com/grapedjuice/ytm-rs/releases/download/v0.4.2/ytm-rs-0.4.2-linux-x86_64.AppImage"
+
+[blake3]
+x86_64-linux = "8e93ecef3ca98ec30c15be490b119ea3c82a661af60484bea0e6d33e6c0eb1b1"
+
+[sha256]
+x86_64-linux = "1fcaef2c210984d7237b172b90f5f6fe0cec7f596b22a37a52a14340f918f512"
+
+[size]
+x86_64-linux = 21891576
