@@ -1,0 +1,99 @@
+name: Soar repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: soar-repository-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3
+        with:
+          version: 2026.11.14
+          cache: false
+      - name: Resolve and hash upstream releases
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mise exec -- sbuild resolve . | tee "$RUNNER_TEMP/resolve.log"
+          grep -Eq 'partial 0 \| skipped 0 \| failed 0' "$RUNNER_TEMP/resolve.log"
+          mise exec -- sbuild hashfill .
+          mise exec -- sbuild meta --arch x86_64-linux --output metadata-x86_64-linux.json
+      - name: Validate recipes and index
+        shell: bash
+        run: |
+          set -euo pipefail
+          mise exec -- sbuild validate --strict .
+          mise exec -- sbuild meta --arch x86_64-linux --output "$RUNNER_TEMP/metadata.json"
+          cmp metadata-x86_64-linux.json "$RUNNER_TEMP/metadata.json"
+          mise exec -- soar json2db metadata-x86_64-linux.json "$RUNNER_TEMP/check.sdb" -r soar-personal
+      - name: Commit updated pins
+        id: update
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          changes="$RUNNER_TEMP/additions.jsonl"
+          : > "$changes"
+          while IFS= read -r -d '' path; do
+            jq -cn --arg path "$path" --arg contents "$(base64 -w0 "$path")" '{path:$path,contents:$contents}' >> "$changes"
+          done < <(git ls-files -z --modified --others --exclude-standard -- packages/ metadata-x86_64-linux.json)
+          if [ ! -s "$changes" ]; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # GraphQL variable references must remain literal.
+          # shellcheck disable=SC2016
+          query='mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }'
+          jq -n --arg query "$query" --arg repo "$GITHUB_REPOSITORY" --arg head "$(git rev-parse HEAD)" --slurpfile additions "$changes" '{query:$query,variables:{input:{branch:{repositoryNameWithOwner:$repo,branchName:"main"},expectedHeadOid:$head,message:{headline:"chore: update package pins"},fileChanges:{additions:$additions}}}}' > "$RUNNER_TEMP/commit.json"
+          commit=$(gh api graphql --input "$RUNNER_TEMP/commit.json" --jq '.data.createCommitOnBranch.commit.oid')
+          test -n "$commit" && test "$commit" != null
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Sign and publish metadata
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+          UPDATED_COMMIT: ${{ steps.update.outputs.commit }}
+          UPDATED: ${{ steps.update.outputs.changed }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$UPDATED" = false ]; then
+            count=$(gh release list --limit 1 --json tagName --jq 'length')
+            if [ "$count" -gt 0 ]; then
+              echo 'No updates to publish.'
+              exit 0
+            fi
+          fi
+          test -n "$MINISIGN_SECRET_KEY"
+          umask 077
+          key="$RUNNER_TEMP/minisign.key"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$MINISIGN_SECRET_KEY" > "$key"
+          mise exec -- minisign -S -s "$key" -m metadata-x86_64-linux.json -x metadata-x86_64-linux.json.sig
+          mise exec -- minisign -V -p minisign.pub -m metadata-x86_64-linux.json -x metadata-x86_64-linux.json.sig
+          commit="${UPDATED_COMMIT:-$GITHUB_SHA}"
+          tag="metadata-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" metadata-x86_64-linux.json metadata-x86_64-linux.json.sig --target "$commit" --latest --title "Soar metadata" --notes "Automatically generated and signed package index."
