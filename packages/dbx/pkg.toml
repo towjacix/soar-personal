@@ -1,0 +1,18 @@
+[pkg]
+name = "dbx"
+family = "github.com.t8y2.dbx"
+type = "appimage"
+description = "DBX"
+homepage = ["https://github.com/t8y2/dbx"]
+
+[host]
+supported = ["x86_64-linux"]
+
+[update]
+strategy = "github-releases"
+repo = "t8y2/dbx"
+strip-prefix = "v"
+
+[source]
+github = "t8y2/dbx"
+glob = "DBX_${version}_amd64.AppImage"

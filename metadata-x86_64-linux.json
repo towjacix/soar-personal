@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "packages": [
+    {
+      "pkg_name": "dashbeam",
+      "pkg_family": "github.com.tonyantony300.dashbeam",
+      "pkg_type": "appimage",
+      "description": "DashBeam",
+      "version": "0.7.4",
+      "date": "2026-12-18T22:46:34Z",
+      "download_url": "https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_amd64.AppImage",
+      "size": 97663480,
+      "src_url": [
+        "https://github.com/tonyantony300/dashbeam"
+      ],
+      "homepage": [
+        "https://github.com/tonyantony300/dashbeam"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "e4116cfc92bc69e3bf8b4bdf1a7bc5853458113a0d8fb0594df9aaf41da5a48d",
+      "bsum": "7dc6e1ea817cc80f655291f540b8cb6c4f678c63a5f90cf71be5bd7ecf5b157a"
+    },
+    {
+      "pkg_name": "dbx",
+      "pkg_family": "github.com.t8y2.dbx",
+      "pkg_type": "appimage",
+      "description": "DBX",
+      "version": "0.6.83",
+      "date": "2026-12-16T22:40:13Z",
+      "download_url": "https://github.com/t8y2/dbx/releases/download/v0.6.83/DBX_0.6.83_amd64.AppImage",
+      "size": 129882616,
+      "src_url": [
+        "https://github.com/t8y2/dbx"
+      ],
+      "homepage": [
+        "https://github.com/t8y2/dbx"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "b9ef1cba2e1c09df6857919768764b85abb961c748d5ae1a675f5cf139a82470",
+      "bsum": "746d2ab4219ec2bca0a535b49279a65a6d18a0397205f1b2154f2a527e3a567b"
+    },
+    {
+      "pkg_name": "linguagacha_v0",
+      "pkg_family": "github.com.neavo.linguagacha",
+      "pkg_type": "appimage",
+      "description": "LinguaGacha",
+      "version": "0.152.0",
+      "date": "2026-12-19T12:36:16Z",
+      "download_url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.152.0/LinguaGacha_v0.152.0_Linux_x64.AppImage",
+      "size": 185729310,
+      "src_url": [
+        "https://github.com/neavo/LinguaGacha"
+      ],
+      "homepage": [
+        "https://github.com/neavo/LinguaGacha"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "fdcd3f5481a5ae34c478eb24eae2bcbfbb9589182e7495b1a8fb492b3ed533fe",
+      "bsum": "130b28e09602fe4ce2ddb537667c74090f5c518347765516c14f1b957d76ca99"
+    },
+    {
+      "pkg_name": "nuvio-linux-0.1.27-alpha",
+      "pkg_family": "github.com.nuviomedia.nuviodesktop",
+      "pkg_type": "appimage",
+      "description": "Nuvio Desktop",
+      "version": "0.1.44-beta",
+      "date": "2026-12-14T20:55:19Z",
+      "download_url": "https://github.com/NuvioMedia/NuvioDesktop/releases/download/0.1.44-beta/Nuvio-Linux-x86_64-0.1.44-beta.AppImage",
+      "size": 192133624,
+      "src_url": [
+        "https://github.com/NuvioMedia/NuvioDesktop"
+      ],
+      "homepage": [
+        "https://github.com/NuvioMedia/NuvioDesktop"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "42d391f08e76a0c58fa7078a5cfafe39e06e0e40030df111155eeba31a690809",
+      "bsum": "d1febde51f719881ecf3ab64b3000d5bc620305946cc43bfb64c6f46ddf79325"
+    },
+    {
+      "pkg_name": "zalo",
+      "pkg_family": "github.com.vn-linux-family.zalo-for-linux",
+      "pkg_type": "appimage",
+      "description": "Zalo for Linux with ZaDark",
+      "version": "26.12.10",
+      "date": "2026-12-08T16:07:30Z",
+      "download_url": "https://github.com/VN-Linux-Family/zalo-for-linux/releases/download/26.12.10/Zalo-26.12.10%2BZaDark-26.3-e4dba2b-x86_64.AppImage",
+      "size": 186676905,
+      "src_url": [
+        "https://github.com/VN-Linux-Family/zalo-for-linux"
+      ],
+      "homepage": [
+        "https://github.com/VN-Linux-Family/zalo-for-linux"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "137185a6f5fa01b86d571c412e58384eed2abfe9d0d5ced969dfaa3621558b06",
+      "bsum": "c7e6eb6263cecd06ed1004f2aaa1291a0217a2b41d68c8c16200b3727a99026d"
+    }
+  ]
+}

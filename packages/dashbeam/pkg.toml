@@ -1,0 +1,18 @@
+[pkg]
+name = "dashbeam"
+family = "github.com.tonyantony300.dashbeam"
+type = "appimage"
+description = "DashBeam"
+homepage = ["https://github.com/tonyantony300/dashbeam"]
+
+[host]
+supported = ["x86_64-linux"]
+
+[update]
+strategy = "github-releases"
+repo = "tonyantony300/dashbeam"
+strip-prefix = "v"
+
+[source]
+github = "tonyantony300/dashbeam"
+glob = "DashBeam_*_amd64.AppImage"

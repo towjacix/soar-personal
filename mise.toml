@@ -1,0 +1,3 @@
+[tools]
+"github:pkgforge/sbuilder" = "nightly"
+"github:pkgforge/soar" = "0.14.2"

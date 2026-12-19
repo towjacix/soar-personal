@@ -1,0 +1,14 @@
+version = "0.7.4"
+date    = "2026-12-18T22:46:34Z"
+
+[url]
+x86_64-linux = "https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_amd64.AppImage"
+
+[blake3]
+x86_64-linux = "7dc6e1ea817cc80f655291f540b8cb6c4f678c63a5f90cf71be5bd7ecf5b157a"
+
+[sha256]
+x86_64-linux = "e4116cfc92bc69e3bf8b4bdf1a7bc5853458113a0d8fb0594df9aaf41da5a48d"
+
+[size]
+x86_64-linux = 97663480

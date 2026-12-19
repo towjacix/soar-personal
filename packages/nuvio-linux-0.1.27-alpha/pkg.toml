@@ -1,0 +1,17 @@
+[pkg]
+name = "nuvio-linux-0.1.27-alpha"
+family = "github.com.nuviomedia.nuviodesktop"
+type = "appimage"
+description = "Nuvio Desktop"
+homepage = ["https://github.com/NuvioMedia/NuvioDesktop"]
+
+[host]
+supported = ["x86_64-linux"]
+
+[update]
+strategy = "github-releases"
+repo = "NuvioMedia/NuvioDesktop"
+
+[source]
+github = "NuvioMedia/NuvioDesktop"
+glob = "Nuvio-Linux-x86_64-*.AppImage"

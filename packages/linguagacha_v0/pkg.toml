@@ -1,0 +1,19 @@
+[pkg]
+name = "linguagacha_v0"
+family = "github.com.neavo.linguagacha"
+type = "appimage"
+description = "LinguaGacha"
+homepage = ["https://github.com/neavo/LinguaGacha"]
+
+[host]
+supported = ["x86_64-linux"]
+
+[update]
+strategy = "github-releases"
+repo = "neavo/LinguaGacha"
+tag-prefix = "MANUAL_BUILD_v"
+strip-prefix = "MANUAL_BUILD_v"
+
+[source]
+github = "neavo/LinguaGacha"
+glob = "LinguaGacha_*_Linux_x64.AppImage"
