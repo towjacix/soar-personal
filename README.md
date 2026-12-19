@@ -1,30 +1,72 @@
-# Soar personal
+# Soar Personal
 
-Kho Soar cục bộ cho x86_64 Linux, theo định dạng `pkg.toml` và version pin của [sbuild](https://docs.pkgforge.dev/packaging/packaging). Theo dõi LinguaGacha, Zalo ZaDark, DashBeam, Nuvio Desktop và DBX. Bitwarden vẫn thuộc `soarpkgs`; CodeG không được đưa vào kho này.
+Kho package [Soar](https://github.com/pkgforge/soar) cho Linux x86-64.
+Các package được khai báo bằng recipe TOML và trỏ tới AppImage từ GitHub Releases
+của từng dự án.
 
-## Dùng repository
+## Package
 
-Sau khi repository GitHub được chuyển sang public, thêm nguồn đã ký:
+| Package | Ứng dụng |
+| --- | --- |
+| `dashbeam` | DashBeam |
+| `dbx` | DBX |
+| `linguagacha_v0` | LinguaGacha |
+| `nuvio-linux-0.1.27-alpha` | Nuvio Desktop |
+| `zalo` | Zalo for Linux, bản ZaDark |
+
+## Thêm repository vào Soar
+
+Repository GitHub hiện là private. Các lệnh dưới đây chỉ dùng được sau khi
+repository được chuyển sang public.
 
 ```sh
+BASE="https://github.com/towjacix/soar-personal/releases/latest/download"
 soar repo add soar-personal \
-  "https://github.com/towjacix/soar-personal/releases/latest/download/metadata-x86_64-linux.json" \
+  "$BASE/metadata-x86_64-linux.json" \
   --pubkey "RWRv1v8UefYtKVwAXy/eTtEVN96czlKEDBYwvlZAW4yhn61jOBYoaav9"
 soar sync
 ```
 
-Soar kiểm tra chữ ký metadata bằng public key ở `minisign.pub`, rồi kiểm tra hash của mỗi artifact. Khi repo còn private, URL release yêu cầu xác thực và lệnh trên không hoạt động như một URL công khai.
+Public key cũng có trong [`minisign.pub`](minisign.pub). Soar dùng key này để
+xác minh chữ ký index trước khi sử dụng metadata.
 
-Các ứng dụng trước đây cài từ URL thuộc repo `local`. Thêm nguồn mới không tự chuyển chúng sang nguồn này; phải cài lại từ `soar-personal` một lần nếu muốn các bản cài đó nhận cập nhật qua repo. Soar chỉ kiểm tra cập nhật khi chạy `soar update`; repo không tự cài phần mềm trên máy.
+Cài một package từ repository:
 
-## Cập nhật tự động
+```sh
+soar install dashbeam:soar-personal
+```
 
-GitHub Actions kiểm tra release upstream mỗi 6 giờ, tạo pin và hash mới, xác thực index rồi commit bằng GitHub API và phát hành metadata có chữ ký. Mỗi push lên `main` cũng được kiểm tra và phát hành; pull request chỉ kiểm tra. Release và metadata chỉ truy cập công khai sau khi repo chuyển public.
+Để kiểm tra và cài bản cập nhật, chạy `soar update`. Các ứng dụng đã cài trực
+tiếp từ URL thuộc nguồn `local`; thêm repository không tự chuyển chúng sang nguồn
+mới. Cần cài chúng từ `soar-personal` nếu muốn Soar theo dõi phiên bản qua
+repository này.
 
-Để chạy thủ công từ bản checkout, cần `mise` và `gh` đã đăng nhập:
+## Cập nhật metadata
+
+GitHub Actions kiểm tra upstream theo lịch 6 giờ một lần. Khi có phiên bản mới,
+workflow tạo pin, tải artifact để tính hash, kiểm tra metadata rồi phát hành
+index có chữ ký. Push lên `main` cũng kích hoạt kiểm tra và phát hành; pull
+request chỉ chạy kiểm tra.
+
+Workflow theo dõi bản `nightly` của `sbuild`, nên hành vi của công cụ có thể
+thay đổi. Zalo sử dụng asset ZaDark; DBX sử dụng asset khớp với phiên bản
+release. Upstream có thể phát hành tag chứa `alpha` hoặc `beta` mà không đánh
+dấu là prerelease trên GitHub.
+
+## Thêm package
+
+Cài [mise](https://mise.jdx.dev/) và đăng nhập GitHub CLI (`gh`), sau đó tạo recipe:
 
 ```sh
 mise install
+mise exec -- sbuild new ten-app owner/repo --type appimage
+```
+
+Sửa `packages/<tên>/pkg.toml` theo
+[tài liệu recipe](https://docs.pkgforge.dev/packaging/recipe). Chọn mẫu asset
+phù hợp với kiến trúc và biến thể cần dùng, rồi tạo pin và index:
+
+```sh
 export GITHUB_TOKEN="$(gh auth token)"
 mise exec -- sbuild resolve .
 mise exec -- sbuild hashfill .
@@ -32,16 +74,5 @@ mise exec -- sbuild validate --strict .
 mise exec -- sbuild meta --arch x86_64-linux --output metadata-x86_64-linux.json
 ```
 
-Zalo chọn bản ZaDark, DBX chọn asset ứng với phiên bản. Các release có tag alpha/beta có thể được chọn nếu upstream không đánh dấu chúng là prerelease. `sbuild` hiện theo nightly và có thể thay đổi hành vi.
-
-## Thêm ứng dụng
-
-Tạo recipe mẫu rồi sửa `packages/<tên>/pkg.toml` theo [tài liệu recipe](https://docs.pkgforge.dev/packaging/recipe):
-
-```sh
-mise exec -- sbuild new ten-app owner/repo --type appimage
-```
-
-Khai báo `[pkg]`, `[host]`, `[update]` và `[source]`; chọn glob asset đủ cụ thể để chỉ khớp đúng một AppImage. Sau đó chạy các lệnh cập nhật ở trên. Các file `<family>-<version>.toml` là pin do sbuild tạo, không cần sửa thủ công.
-
-
+Commit recipe, file pin do `sbuild` tạo và `metadata-x86_64-linux.json`. Sau khi
+thay đổi được đưa lên `main`, workflow sẽ phát hành index mới.
