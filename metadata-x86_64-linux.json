@@ -44,6 +44,27 @@
       "bsum": "746d2ab4219ec2bca0a535b49279a65a6d18a0397205f1b2154f2a527e3a567b"
     },
     {
+      "pkg_name": "dbx",
+      "pkg_family": "github.com.t8y2.dbx",
+      "pkg_type": "appimage",
+      "description": "DBX",
+      "version": "0.6.84",
+      "date": "2026-12-21T13:03:36Z",
+      "download_url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_amd64.AppImage",
+      "size": 127220216,
+      "src_url": [
+        "https://github.com/t8y2/dbx"
+      ],
+      "homepage": [
+        "https://github.com/t8y2/dbx"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "5d279329ed3a8637fb091d098e6099706b06dfe8adec39f318a7ce1bfb413842",
+      "bsum": "fd0169bd43eaad88a1aee33484ee152618952c770f4d5be5aa9c7b44b4ae74e7"
+    },
+    {
       "pkg_name": "linguagacha_v0",
       "pkg_family": "github.com.neavo.linguagacha",
       "pkg_type": "appimage",
