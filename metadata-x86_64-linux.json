@@ -86,6 +86,27 @@
       "bsum": "130b28e09602fe4ce2ddb537667c74090f5c518347765516c14f1b957d76ca99"
     },
     {
+      "pkg_name": "linguagacha_v0",
+      "pkg_family": "github.com.neavo.linguagacha",
+      "pkg_type": "appimage",
+      "description": "LinguaGacha",
+      "version": "0.153.0",
+      "date": "2026-12-21T18:52:41Z",
+      "download_url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.153.0/LinguaGacha_v0.153.0_Linux_x64.AppImage",
+      "size": 185310934,
+      "src_url": [
+        "https://github.com/neavo/LinguaGacha"
+      ],
+      "homepage": [
+        "https://github.com/neavo/LinguaGacha"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "d601f9555b05cc1249b6c1b862b845e8bd0d713ea17077a5f153b33f4317372e",
+      "bsum": "5026e668700c7afceddf92fe0b99df9f48e3d3619b2100b8a5835ccadc45bb53"
+    },
+    {
       "pkg_name": "nuvio-linux-0.1.27-alpha",
       "pkg_family": "github.com.nuviomedia.nuviodesktop",
       "pkg_type": "appimage",
@@ -153,8 +174,8 @@
       "description": "Zalo for Linux with ZaDark",
       "version": "26.12.10",
       "date": "2026-12-08T16:07:30Z",
-      "download_url": "https://github.com/VN-Linux-Family/zalo-for-linux/releases/download/26.12.10/Zalo-26.12.10%2BZaDark-26.3-e4dba2b-x86_64.AppImage",
-      "size": 186676905,
+      "download_url": "https://github.com/VN-Linux-Family/zalo-for-linux/releases/download/26.12.10/Zalo-26.12.10%2BZaDark-26.3-f8717dd-x86_64.AppImage",
+      "size": 186675014,
       "src_url": [
         "https://github.com/VN-Linux-Family/zalo-for-linux"
       ],
@@ -164,8 +185,8 @@
       "license": [],
       "maintainer": [],
       "category": [],
-      "shasum": "137185a6f5fa01b86d571c412e58384eed2abfe9d0d5ced969dfaa3621558b06",
-      "bsum": "c7e6eb6263cecd06ed1004f2aaa1291a0217a2b41d68c8c16200b3727a99026d"
+      "shasum": "fe0197dc6686411abf6ff6d92c661e1a866048f10c11f56f4190d860056a276d",
+      "bsum": "3f39b63689fe4045e0bfaa7dfe81a4fda2379d88e9fc404d1c45f8a3e53f7ee9"
     }
   ]
 }
