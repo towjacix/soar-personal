@@ -128,6 +128,27 @@
       "bsum": "d1febde51f719881ecf3ab64b3000d5bc620305946cc43bfb64c6f46ddf79325"
     },
     {
+      "pkg_name": "nuvio-linux-0.1.27-alpha",
+      "pkg_family": "github.com.nuviomedia.nuviodesktop",
+      "pkg_type": "appimage",
+      "description": "Nuvio Desktop",
+      "version": "0.1.45-beta",
+      "date": "2026-12-23T03:46:14Z",
+      "download_url": "https://github.com/NuvioMedia/NuvioDesktop/releases/download/0.1.45-beta/Nuvio-Linux-x86_64-0.1.45-beta.AppImage",
+      "size": 198015480,
+      "src_url": [
+        "https://github.com/NuvioMedia/NuvioDesktop"
+      ],
+      "homepage": [
+        "https://github.com/NuvioMedia/NuvioDesktop"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "fcedd6864af6fba643771acb8cc1587f9039f8bf780b54cd9c6269148d4b1260",
+      "bsum": "aa3049666b53f53e4f5cecb813f98a49e535ec6898e10d88f94c8d5ff82204f0"
+    },
+    {
       "pkg_name": "ytm-rs",
       "pkg_type": "appimage",
       "description": "YouTube Music desktop app",

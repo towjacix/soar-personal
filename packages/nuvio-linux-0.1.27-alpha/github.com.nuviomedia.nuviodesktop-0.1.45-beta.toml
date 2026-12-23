@@ -1,0 +1,14 @@
+version = "0.1.45-beta"
+date    = "2026-12-23T03:46:14Z"
+
+[url]
+x86_64-linux = "https://github.com/NuvioMedia/NuvioDesktop/releases/download/0.1.45-beta/Nuvio-Linux-x86_64-0.1.45-beta.AppImage"
+
+[blake3]
+x86_64-linux = "aa3049666b53f53e4f5cecb813f98a49e535ec6898e10d88f94c8d5ff82204f0"
+
+[sha256]
+x86_64-linux = "fcedd6864af6fba643771acb8cc1587f9039f8bf780b54cd9c6269148d4b1260"
+
+[size]
+x86_64-linux = 198015480
