@@ -1,0 +1,14 @@
+version = "0.154.0"
+date    = "2026-12-24T15:06:25Z"
+
+[url]
+x86_64-linux = "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.154.0/LinguaGacha_v0.154.0_Linux_x64.AppImage"
+
+[blake3]
+x86_64-linux = "d7c79f17c2f934e224d73eeb05602cf5ac6c5f4179b76c0d702a17ce6f41f697"
+
+[sha256]
+x86_64-linux = "05d854a0c441ad731a355096aa9e9861a9deb78cd7f0454fb864fe4130712eff"
+
+[size]
+x86_64-linux = 185393082
