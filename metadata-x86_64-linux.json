@@ -170,6 +170,27 @@
       "bsum": "9161742d61f34965dbf43d9a01d435a7d5c3ff166a79c312518a5b397c855d02"
     },
     {
+      "pkg_name": "linguagacha_v0",
+      "pkg_family": "github.com.neavo.linguagacha",
+      "pkg_type": "appimage",
+      "description": "LinguaGacha",
+      "version": "0.156.0",
+      "date": "2026-12-27T03:50:16Z",
+      "download_url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.156.0/LinguaGacha_v0.156.0_Linux_x64.AppImage",
+      "size": 186025881,
+      "src_url": [
+        "https://github.com/neavo/LinguaGacha"
+      ],
+      "homepage": [
+        "https://github.com/neavo/LinguaGacha"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "542883e53f980ea38f35575a0b4a995021618624a20dc3df537e491e55b65fa8",
+      "bsum": "7dfb6c11e9aeef1975aa7179fb6be7d760818bbcaec4210339e8e91b079770e9"
+    },
+    {
       "pkg_name": "nuvio-linux-0.1.27-alpha",
       "pkg_family": "github.com.nuviomedia.nuviodesktop",
       "pkg_type": "appimage",
@@ -250,6 +271,26 @@
       "category": [],
       "shasum": "52bdd6ff5a65893f44a3aaa59f5633b76958533c67d73fdd000b29f6d43fe231",
       "bsum": "11ecb1299e00ede1775b53bf6da6070fe57d628b1ca65d66d7bc12fd4135a760"
+    },
+    {
+      "pkg_name": "ytm-rs",
+      "pkg_type": "appimage",
+      "description": "YouTube Music desktop app",
+      "version": "0.5.1",
+      "date": "2026-12-27T03:26:13Z",
+      "download_url": "https://github.com/grapedjuice/aeri/releases/download/v0.5.1/ytm-rs-0.5.1-linux-x86_64.AppImage",
+      "size": 26003960,
+      "src_url": [
+        "https://github.com/grapedjuice/ytm-rs"
+      ],
+      "homepage": [
+        "https://github.com/grapedjuice/ytm-rs"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "690a4e07d556607ace48e51a43324008a34cae8f79c5e10b546a1d18e72671fb",
+      "bsum": "fc8ca312b8b09eded4c96213a8f6035e4880dc30e1787a84ea2140d71aca8c71"
     },
     {
       "pkg_name": "zalo",

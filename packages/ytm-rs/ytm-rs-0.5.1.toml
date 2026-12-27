@@ -1,0 +1,14 @@
+version = "0.5.1"
+date    = "2026-12-27T03:26:13Z"
+
+[url]
+x86_64-linux = "https://github.com/grapedjuice/aeri/releases/download/v0.5.1/ytm-rs-0.5.1-linux-x86_64.AppImage"
+
+[blake3]
+x86_64-linux = "fc8ca312b8b09eded4c96213a8f6035e4880dc30e1787a84ea2140d71aca8c71"
+
+[sha256]
+x86_64-linux = "690a4e07d556607ace48e51a43324008a34cae8f79c5e10b546a1d18e72671fb"
+
+[size]
+x86_64-linux = 26003960
