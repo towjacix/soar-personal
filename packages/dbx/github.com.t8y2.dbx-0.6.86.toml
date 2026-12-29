@@ -1,0 +1,14 @@
+version = "0.6.86"
+date    = "2026-12-29T04:07:46Z"
+
+[url]
+x86_64-linux = "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86_amd64.AppImage"
+
+[blake3]
+x86_64-linux = "5dafc29d297dfe1f358175f1891b2180b6e32245d2c36264bdc3f848df617aed"
+
+[sha256]
+x86_64-linux = "b6e43e1b2edb84e14b1c1898cde2a1a2e9c66fb1780d42fabb660406326e98e0"
+
+[size]
+x86_64-linux = 128047608
