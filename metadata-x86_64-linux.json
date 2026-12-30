@@ -314,6 +314,26 @@
       "bsum": "fc8ca312b8b09eded4c96213a8f6035e4880dc30e1787a84ea2140d71aca8c71"
     },
     {
+      "pkg_name": "ytm-rs",
+      "pkg_type": "appimage",
+      "description": "YouTube Music desktop app",
+      "version": "0.5.2",
+      "date": "2026-12-30T06:39:38Z",
+      "download_url": "https://github.com/grapedjuice/aeri/releases/download/v0.5.2/ytm-rs-0.5.2-linux-x86_64.AppImage",
+      "size": 26393080,
+      "src_url": [
+        "https://github.com/grapedjuice/ytm-rs"
+      ],
+      "homepage": [
+        "https://github.com/grapedjuice/ytm-rs"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "4492f38ff8aabc551a2e30949b005b055c9c65eb5bfa89f1e50cbb91db1dfd29",
+      "bsum": "76f0ba3659338a948a690ea800c6102834ee0b0d940e52aa35ea924c43c81e22"
+    },
+    {
       "pkg_name": "zalo",
       "pkg_family": "github.com.vn-linux-family.zalo-for-linux",
       "pkg_type": "appimage",
