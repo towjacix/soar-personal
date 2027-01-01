@@ -212,6 +212,27 @@
       "bsum": "7dfb6c11e9aeef1975aa7179fb6be7d760818bbcaec4210339e8e91b079770e9"
     },
     {
+      "pkg_name": "linguagacha_v0",
+      "pkg_family": "github.com.neavo.linguagacha",
+      "pkg_type": "appimage",
+      "description": "LinguaGacha",
+      "version": "0.157.0",
+      "date": "2027-01-01T16:59:54Z",
+      "download_url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.157.0/LinguaGacha_v0.157.0_Linux_x64.AppImage",
+      "size": 186059112,
+      "src_url": [
+        "https://github.com/neavo/LinguaGacha"
+      ],
+      "homepage": [
+        "https://github.com/neavo/LinguaGacha"
+      ],
+      "license": [],
+      "maintainer": [],
+      "category": [],
+      "shasum": "ea45f048d5a32fa7c8b7d57d265089e53813e0020be3d45cf995db95de27d178",
+      "bsum": "1a9493d8b6fd24fb6de3d66b07b7ea47ab2ab5af0b8e798d559c377bba981c70"
+    },
+    {
       "pkg_name": "nuvio-linux-0.1.27-alpha",
       "pkg_family": "github.com.nuviomedia.nuviodesktop",
       "pkg_type": "appimage",
